@@ -13,7 +13,7 @@ The app emits metrics. It does not compute percentiles itself, and it does not e
 The targets below come from TEA Attachment K, the Service Level Agreement. This boot camp uses those same numbers for local notifications. It does not invoice service credits.
 
 ```text
-Spring Boot API
+Controllers
   -> /actuator/prometheus
     -> Prometheus
       -> Grafana dashboard

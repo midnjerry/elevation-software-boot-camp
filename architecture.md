@@ -4,18 +4,50 @@ The boot camp e-store has three parts: an Angular storefront, a Spring Boot API,
 
 The backend starts on in-memory H2 so the API can run before Postgres is installed. Postgres is the target database.
 
+## Colors
+
+Every diagram uses the same four colors:
+
+| Color | Layer | Examples |
+| --- | --- | --- |
+| Blue | UI | Angular pages, router, shared components, UI services |
+| Green | Backend | Controllers, services, repositories, entities, CORS, security, Actuator |
+| Amber | Database | H2 and Postgres |
+| Purple | Third party | Browser, Bruno, Prometheus, Grafana |
+
+On a task map, the piece you are working on also has a thicker border.
+
 Today the UI has one real screen: `/api-check`. The shopper and admin pages in `wireframes/` are the exercise. Developers add those pages, the matching API, and the tables below.
 
 ## System
 
+A request moves through four pieces:
+
 ```mermaid
 flowchart LR
-  Browser[Browser]
-  Netlify[Netlify UI]
-  LocalUi[Local Angular UI]
-  Api[Spring Boot API]
-  H2[(H2 in memory)]
-  Postgres[(Postgres)]
+  Browser[Browser]:::third
+  Ui[UI]:::ui
+  Backend[Backend]:::backend
+  Database[(Database)]:::database
+
+  Browser --> Ui --> Backend --> Database
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
+```
+
+This boot camp uses this stack:
+
+```mermaid
+flowchart LR
+  Browser[Browser]:::third
+  Netlify[Netlify UI]:::ui
+  LocalUi[Local Angular UI]:::ui
+  Api[SpringBoot Backend]:::backend
+  H2[(H2 in memory)]:::database
+  Postgres[(Postgres)]:::database
 
   Browser --> Netlify
   Browser --> LocalUi
@@ -23,10 +55,17 @@ flowchart LR
   LocalUi -->|http://localhost:8080| Api
   Api --> H2
   Api -.->|later| Postgres
-  Api -.->|maintenance| Metrics["/actuator/prometheus"]
-  Metrics -.-> Prometheus[Prometheus]
-  Prometheus -.-> Grafana[Grafana]
+  Api -.->|monitoring| Metrics["/actuator/prometheus"]:::backend
+  Metrics -.-> Prometheus[Prometheus]:::third
+  Prometheus -.-> Grafana[Grafana]:::third
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
 ```
+
+The UI can run locally or on Netlify. Both call the backend at `http://localhost:8080`. The backend starts on H2 and later uses Postgres. Dashed lines are later work or the monitoring path.
 
 ## Angular
 
@@ -34,28 +73,28 @@ Pages own routing, HTTP, and page state. Shared pieces live in `components/`. AP
 
 ```mermaid
 flowchart TB
-  Router[Angular router]
+  Router[Angular router]:::ui
 
-  ApiCheck[api-check page]
-  BackendApi[BackendApi]
+  ApiCheck[api-check page]:::ui
+  BackendApi[BackendApi]:::ui
 
-  Products[products page]
-  ProductDetail[product-detail page]
-  Cart[cart page]
-  Checkout[checkout page]
-  OrderConfirm[order-confirmation page]
-  AdminProducts[admin-products page]
-  AdminNew[admin-product-new page]
-  AdminEdit[admin-product-edit page]
-  Login[login page]
-  Account[account page]
-  AdminHome[admin panel page]
-  CartState[Cart]
-  ProductApi[Product API service]
-  OrderApi[Order API service]
-  AuthApi[Auth API service]
-  CartApi[Cart API service]
-  Api[Spring Boot API]
+  Products[products page]:::ui
+  ProductDetail[product-detail page]:::ui
+  Cart[cart page]:::ui
+  Checkout[checkout page]:::ui
+  OrderConfirm[order-confirmation page]:::ui
+  AdminProducts[admin-products page]:::ui
+  AdminNew[admin-product-new page]:::ui
+  AdminEdit[admin-product-edit page]:::ui
+  Login[login page]:::ui
+  Account[account page]:::ui
+  AdminHome[admin panel page]:::ui
+  CartState[Cart]:::ui
+  ProductApi[Product API service]:::ui
+  OrderApi[Order API service]:::ui
+  AuthApi[Auth API service]:::ui
+  CartApi[Cart API service]:::ui
+  Api[SpringBoot Backend]:::backend
 
   Router -->|/api-check| ApiCheck
   ApiCheck --> BackendApi
@@ -90,6 +129,11 @@ flowchart TB
   OrderApi -.-> Api
   AuthApi -.-> Api
   CartApi -.-> Api
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
 ```
 
 Solid lines are in place. Dashed lines are the exercise.
@@ -117,20 +161,20 @@ The maintenance story is last. Prometheus scrapes `/actuator/prometheus`. Grafan
 
 ```mermaid
 flowchart TB
-  Ui[Angular UI]
-  Cors[WebConfig CORS]
-  Sample[SampleController]
-  ProductController[ProductController]
-  OrderController[OrderController]
-  AuthController[AuthController]
-  CartController[CartController]
-  ProductService[ProductService]
-  OrderService[OrderService]
-  AuthService[AuthService]
-  CartService[CartService]
-  Jpa[Spring Data JPA]
-  H2[(H2 in memory)]
-  Postgres[(Postgres)]
+  Ui[Angular UI]:::ui
+  Cors[WebConfig CORS]:::backend
+  Sample[SampleController]:::backend
+  ProductController[ProductController]:::backend
+  OrderController[OrderController]:::backend
+  AuthController[AuthController]:::backend
+  CartController[CartController]:::backend
+  ProductService[ProductService]:::backend
+  OrderService[OrderService]:::backend
+  AuthService[AuthService]:::backend
+  CartService[CartService]:::backend
+  Jpa[Spring Data JPA]:::backend
+  H2[(H2 in memory)]:::database
+  Postgres[(Postgres)]:::database
 
   Ui -->|GET /api/test| Cors
   Ui -.->|products and orders| Cors
@@ -149,6 +193,11 @@ flowchart TB
   CartService -.-> Jpa
   Jpa --> H2
   Jpa -.->|later| Postgres
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
 ```
 
 | Action | API | Success | Failure |
@@ -224,6 +273,9 @@ erDiagram
   APP_USER ||--o| CART : saves
   CART ||--o{ CART_ITEM : contains
   PRODUCT ||--o{ CART_ITEM : added
+
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  class PRODUCT,STORE_ORDER,ORDER_ITEM,APP_USER,CART,CART_ITEM database
 ```
 
 `PRODUCT` matches `products.json`. An order stores the shopper name, email, address, and total. Each order item stores the product, quantity, and price at checkout. A guest cart lives in the Angular UI. After login, `CART` and `CART_ITEM` store that user's cart. `APP_USER`, `CART`, and `CART_ITEM` are extra credit, with authentication.
@@ -234,9 +286,15 @@ The implemented check is `/api-check`.
 
 ```mermaid
 sequenceDiagram
-  participant Browser
-  participant Ui as Angular UI
-  participant Api as Spring Boot API
+  box rgb(233, 213, 255) Third party
+    participant Browser
+  end
+  box rgb(191, 219, 254) UI
+    participant Ui as Angular UI
+  end
+  box rgb(187, 247, 208) Backend
+    participant Api as Controllers
+  end
 
   Browser->>Ui: Open /api-check
   Ui->>Api: GET /api/test
@@ -248,12 +306,20 @@ The shopper flow to build:
 
 ```mermaid
 sequenceDiagram
-  participant Browser
-  participant Ui as Angular UI
-  participant Api as Spring Boot API
-  participant Service as Service
-  participant Jpa as Spring Data JPA
-  participant Db as Database
+  box rgb(233, 213, 255) Third party
+    participant Browser
+  end
+  box rgb(191, 219, 254) UI
+    participant Ui as Angular UI
+  end
+  box rgb(187, 247, 208) Backend
+    participant Api as Controllers
+    participant Service
+    participant Jpa as Spring Data JPA
+  end
+  box rgb(253, 230, 138) Database
+    participant Db as Database
+  end
 
   Browser->>Ui: Open /products
   Ui->>Api: Read products
@@ -283,12 +349,20 @@ The admin flow to build:
 
 ```mermaid
 sequenceDiagram
-  participant Browser
-  participant Ui as Angular UI
-  participant Api as Spring Boot API
-  participant Service as Service
-  participant Jpa as Spring Data JPA
-  participant Db as Database
+  box rgb(233, 213, 255) Third party
+    participant Browser
+  end
+  box rgb(191, 219, 254) UI
+    participant Ui as Angular UI
+  end
+  box rgb(187, 247, 208) Backend
+    participant Api as Controllers
+    participant Service
+    participant Jpa as Spring Data JPA
+  end
+  box rgb(253, 230, 138) Database
+    participant Db as Database
+  end
 
   Browser->>Ui: Open /admin/products
   Ui->>Api: Read products

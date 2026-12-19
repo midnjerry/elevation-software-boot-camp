@@ -10,6 +10,17 @@ H2 is enough until the Postgres story. The Netlify UI still calls `http://localh
 
 A guest cart stays in the UI. If you do the authentication story, login saves that user's cart automatically.
 
+## Diagram colors
+
+Task maps use the same colors as `architecture.md`:
+
+- Blue is the UI.
+- Green is the backend.
+- Amber is the database.
+- Purple is a third-party tool, such as the browser, Bruno, Prometheus, or Grafana.
+
+The piece for the current task has a thicker border.
+
 ## How the backend is layered
 
 A request should move through these layers, in this order:
@@ -66,7 +77,7 @@ URL
   -> Router
     -> Page component
       -> Service
-        -> Spring Boot API
+        -> Controllers
 ```
 
 A page is a component that owns one route. When the URL changes, the router shows that page component. Shared pieces live in `components/`. API calls and cart state live in services.

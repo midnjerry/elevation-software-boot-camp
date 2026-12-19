@@ -1,16 +1,22 @@
 # Cart and checkout tests
 
-You are working on the highlighted piece.
+You are working on the piece with the thicker border. Blue is UI, green is backend, amber is database, and purple is a third-party tool such as the browser or Bruno.
 
 ```mermaid
 flowchart LR
-  Test["Story tests"]:::here
-  Service["OrderService and cart service"]:::rest
-  Page["Cart and checkout pages"]:::rest
-  Test --> Service
+  Test["Story tests"]:::backend
+  OrderService["OrderService"]:::backend
+  CartService["Cart service"]:::ui
+  Page["Cart and checkout pages"]:::ui
+  Test --> OrderService
+  Test --> CartService
   Test --> Page
-  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
-  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
+  class Test current
 ```
 
 Write these tests as part of this story.

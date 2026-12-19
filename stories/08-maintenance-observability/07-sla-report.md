@@ -1,17 +1,21 @@
 # Write the SLA report
 
-You are working on the highlighted piece.
+You are working on the piece with the thicker border. Blue is UI, green is backend, amber is database, and purple is a third-party tool such as the browser or Bruno.
 
 ```mermaid
 flowchart LR
-  Api["Spring Boot API"]:::rest
-  Metrics["/actuator/prometheus"]:::rest
-  Prom["Prometheus"]:::rest
-  Graf["Grafana"]:::rest
-  Report["SLA report"]:::here
+  Api["Controllers"]:::backend
+  Metrics["/actuator/prometheus"]:::backend
+  Prom["Prometheus"]:::third
+  Graf["Grafana"]:::third
+  Report["SLA report"]:::third
   Api --> Metrics --> Prom --> Graf --> Report
-  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
-  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+  classDef ui fill:#bfdbfe,stroke:#1d4ed8,color:#1e3a8a
+  classDef backend fill:#bbf7d0,stroke:#15803d,color:#14532d
+  classDef database fill:#fde68a,stroke:#b45309,color:#78350f
+  classDef third fill:#e9d5ff,stroke:#7e22ce,color:#581c87
+  classDef current stroke-width:4px
+  class Report current
 ```
 
 TEA requires a monthly SLA report by the fifth business day of the next month. For this boot camp, write one short report for the time you have been measuring.
