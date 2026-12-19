@@ -38,7 +38,7 @@ export class ApiCheck {
       error: () => {
         this.status.set('error');
         this.message.set(
-          'Could not reach the API. Start the backend, keep the Cloudflare tunnel open, then try again.',
+          'Could not reach the API. Start the backend, allow Chrome to connect to this computer, then try again.',
         );
       },
     });

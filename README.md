@@ -98,64 +98,12 @@ npm start
 
 3. Open `http://localhost:4200/api-check`. If the page shows **hello world**, the UI reached `http://localhost:8080/api/test`.
 
-## Configure Cloudflare
+## Check the Netlify site
 
-Your Netlify site is HTTPS. It cannot call `http://localhost:8080` on your laptop. Cloudflare Tunnel gives the API a public HTTPS URL.
+Keep the backend running on your machine. The Netlify UI calls `http://localhost:8080` on that same machine.
 
-### 1. Install cloudflared
+1. Open your branch site in Chrome. For example, `https://jerry--elevation-software-boot-camp.netlify.app/api-check`.
+2. Chrome asks whether the site can connect to apps on this computer. Click **Allow**.
+3. If the page shows **hello world**, the Netlify UI reached the backend on your machine.
 
-On Windows, open PowerShell and run:
-
-```bash
-winget install --id Cloudflare.cloudflared
-```
-
-On macOS:
-
-```bash
-brew install cloudflared
-```
-
-Close the terminal and open a new one so the `cloudflared` command is available.
-
-### 2. Start the tunnel
-
-Keep the backend running. In a new terminal, run:
-
-```bash
-cloudflared tunnel --url http://localhost:8080
-```
-
-Wait until the terminal prints a URL like:
-
-```text
-https://random-words.trycloudflare.com
-```
-
-Copy that URL. Leave this terminal open. Closing it stops the tunnel.
-
-Open `https://random-words.trycloudflare.com/api/test` in a browser, using your real tunnel URL. You should see `hello world`.
-
-Each time you start a new tunnel, Cloudflare gives you a new URL.
-
-### 3. Put the tunnel URL in your branch
-
-Open `ui/public/config.json` and replace the URL with your tunnel URL. Use no trailing slash:
-
-```json
-{
-  "apiBaseUrl": "https://random-words.trycloudflare.com"
-}
-```
-
-Commit that file on your branch and push it:
-
-```bash
-git add ui/public/config.json
-git commit -m "Point UI at my Cloudflare tunnel"
-git push
-```
-
-Netlify rebuilds your branch from that file. Open `https://jerry--elevation-software-boot-camp.netlify.app/api-check`. If the page shows **hello world**, your Netlify UI reached the backend on your machine.
-
-If you restart the tunnel, put the new URL in `ui/public/config.json`, commit, and push again.
+`ui/public/config.json` already points at `http://localhost:8080`. Leave that value in place.

@@ -12,8 +12,7 @@ public class WebConfig implements WebMvcConfigurer {
 		registry.addMapping("/api/**")
 				.allowedOriginPatterns(
 						"http://localhost:*",
-						"https://*.netlify.app",
-						"https://*.trycloudflare.com")
+						"https://*.netlify.app")
 				.allowedMethods("GET");
 	}
 

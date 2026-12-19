@@ -28,4 +28,4 @@ Open the H2 console at `http://localhost:8080/h2-console` and connect with:
 - User: `sa`
 - Password: leave blank
 
-Each developer hosts this on their own machine and exposes it with Cloudflare Tunnel so their Netlify UI can reach it. The root README has the IntelliJ, JDK 27, and Cloudflare steps.
+Each developer hosts this on their own machine. The Netlify UI calls `http://localhost:8080` after Chrome asks for permission. The root README has the IntelliJ and JDK 27 steps.
