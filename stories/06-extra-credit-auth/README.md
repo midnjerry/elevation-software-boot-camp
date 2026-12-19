@@ -28,6 +28,10 @@ CartController -> CartService -> CartRepository -> cart tables
 
 Spring Security sits in front of the controllers. It checks the token before an admin write reaches `ProductController`, and before a cart save reaches `CartController`.
 
+Login, current user, and the saved cart are REST endpoints. A missing or invalid token returns `401`. `PUT /api/cart` is idempotent: sending the same items twice leaves the same saved cart. Login, account, and the admin panel are page components with HTML, CSS, and TypeScript.
+
+`AuthService` throws `LoginFailedException` when the email or password is wrong. `AuthController` catches that and returns `401`. `CartService` throws `InvalidCartException` for a bad quantity. `CartController` catches that and returns `400`.
+
 ## Tasks
 
 1. [Security dependency](01-security-dependency.md)
@@ -43,6 +47,7 @@ Spring Security sits in front of the controllers. It checks the token before an 
 11. [Route guards](11-route-guards.md)
 12. [Login, account, and admin panel](12-login-account-admin.md)
 13. [Header](13-header.md)
+14. [Authentication tests](14-tests.md)
 
 ## Done when
 

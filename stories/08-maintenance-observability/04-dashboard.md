@@ -1,0 +1,35 @@
+# Build the dashboard
+
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Api["Spring Boot API"]:::rest
+  Metrics["/actuator/prometheus"]:::rest
+  Prom["Prometheus"]:::rest
+  Graf["Grafana dashboard"]:::here
+  Alert["Alert"]:::rest
+  Api --> Metrics --> Prom --> Graf --> Alert
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
+A dashboard is a set of Prometheus queries. Build one Grafana dashboard for this API. Use a 5 minute window for live panels. Use a longer window, or a since-start view, for the uptime percent.
+
+p50 is the median: half the calls are faster. p90 is the slow tail. TEA scores API speed at p95: 95% of calls must be faster than 2 seconds.
+
+## Tasks
+
+- [ ] Add a panel that shows whether the Prometheus target is up.
+- [ ] Add a panel for uptime percent over the time you have been measuring: up minutes divided by total minutes, times 100. Mark the TEA line at 99.9%.
+- [ ] Add a panel for request rate: `sum(rate(http_server_requests_seconds_count[5m]))`.
+- [ ] Add a panel for `5xx` error ratio: `5xx` rate divided by total request rate.
+- [ ] Add a panel for `4xx` count or rate. Label it as client and expected API errors, not as outages.
+- [ ] Add a panel for p50: `histogram_quantile(0.50, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`.
+- [ ] Add a panel for p90: `histogram_quantile(0.90, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`.
+- [ ] Add a panel for API p95: `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`. Draw the TEA line at 2 seconds.
+- [ ] Generate traffic from the UI or Bruno and confirm the panels move.
+
+Keep `4xx` and `5xx` on separate panels. A missing product is a `404`. A crashed order write is a `5xx`. Those are different maintenance problems.
+
+Page load is a browser measure, not a Prometheus API timer. After the dashboard works, open `/products`, one product, `/cart`, and `/checkout` and note whether desktop load stays under 4 seconds. If the mobile story is done, check the same pages at about 375px and use the 3 second mobile target.

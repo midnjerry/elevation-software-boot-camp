@@ -1,5 +1,17 @@
 # What not to automate
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Unit["Unit tests"]:::rest
+  Integ["Integration tests"]:::rest
+  E2e["Browser and Bruno"]:::here
+  Unit --> Integ --> E2e
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 The top of the triangle stays small. Do not write a browser script for every story.
 
 ## Tasks

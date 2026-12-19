@@ -1,6 +1,26 @@
 # Auth service in the UI
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Router["Router"]:::rest
+  Page["Login and account pages"]:::rest
+  Shared["Shared component"]:::rest
+  Service["Auth and cart API services"]:::here
+  Api["Spring Boot API"]:::rest
+  Router --> Page
+  Page --> Shared
+  Page --> Service --> Api
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 Login, current user, and saved cart are API calls. Put them in services. Page components inject those services and subscribe to the Observables.
+
+These services are TypeScript only. They have no HTML and no CSS.
+
+A successful login returns `200` and a token. A wrong password returns `401`, which arrives as an error on the Observable. `GET /api/me` and the cart calls send `Authorization: Bearer <token>`. A missing token returns `401`. `PUT /api/cart` returns `200` and the saved cart.
 
 ## Tasks
 

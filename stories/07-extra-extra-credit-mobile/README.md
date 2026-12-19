@@ -6,6 +6,8 @@ Use one Angular UI. Do not build a separate mobile app. `index.html` already has
 
 Match `wireframes/mobile.md`. Check each page at about 375px wide and at a desktop width.
 
+This story is mostly CSS. Change each component's CSS file so the same HTML and TypeScript still work on a phone. A media query such as `@media (max-width: 375px)` can stack a layout. The routes and the API stay the same.
+
 ## Tasks
 
 1. [Shared header](01-header.md)
@@ -14,6 +16,7 @@ Match `wireframes/mobile.md`. Check each page at about 375px wide and at a deskt
 4. [Admin pages](04-admin-pages.md)
 5. [Login, account, and admin panel](05-auth-pages.md)
 6. [Check phone and desktop](06-check-phone-and-desktop.md)
+7. [Mobile layout tests](07-tests.md)
 
 ## Done when
 

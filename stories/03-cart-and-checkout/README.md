@@ -8,6 +8,10 @@ Do the backend order layers first, then the UI.
 
 Cart, checkout, and confirmation are page components. The cart service holds the items. The order API service returns Observables for place-order and load-order. The router moves the shopper from cart to checkout to `/orders/:id`.
 
+Checkout is a REST `POST`. `POST` is not idempotent: sending the same order twice can create two orders and reduce stock twice. The order controller task lists the expected status and JSON. Each new page still has HTML, CSS, and TypeScript.
+
+`OrderService` throws `InvalidOrderException` when checkout is rejected, and `OrderNotFoundException` when the order id is missing. `OrderController` catches those and returns `400` or `404`.
+
 ## Tasks
 
 1. [CORS for writes](01-cors.md)
@@ -22,6 +26,7 @@ Cart, checkout, and confirmation are page components. The cart service holds the
 10. [Cart page](10-cart-page.md)
 11. [Checkout page](11-checkout-page.md)
 12. [Order confirmation page](12-order-confirmation-page.md)
+13. [Cart and checkout tests](13-tests.md)
 
 ## Done when
 
@@ -30,3 +35,4 @@ Cart, checkout, and confirmation are page components. The cart service holds the
 - `/orders/:id` shows that order after checkout.
 - The cart is empty after a successful checkout.
 - Stock on the product detail page drops by the quantity ordered.
+- The cart and checkout tests in this story pass.

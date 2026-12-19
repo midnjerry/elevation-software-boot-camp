@@ -11,7 +11,7 @@ See [architecture.md](architecture.md) for the Angular, Spring Boot, and databas
 | `ui/` | Angular 22 storefront with routing. Netlify builds and publishes this app. |
 | `backend/` | Spring Boot API and Postgres access. Each developer runs this on their own machine. |
 | `architecture.md` | Diagrams for the Angular UI, Spring Boot API, and database. |
-| `stories/` | Stories and tasks for the catalog, shopper pages, admin pages, Postgres, tests, extra-credit authentication, and extra-extra-credit mobile layout. |
+| `stories/` | Stories and tasks for the catalog, shopper pages, admin pages, Postgres, tests, extra-credit authentication, extra-extra-credit mobile layout, and maintenance metrics matched to the TEA SLA. |
 
 ## How to start
 
@@ -44,15 +44,36 @@ git branch
 
 The current branch is marked with `*`. Do your boot camp work on that branch.
 
-### 3. Push your branch
+### 3. Commit your work
 
-After you make a change and commit it, push your branch to GitHub:
+A commit saves a snapshot of your files on your branch. Do this on your own branch, not on `master`.
+
+See what changed:
+
+```bash
+git status
+```
+
+Stage the files you want to keep, then commit:
+
+```bash
+git add .
+git commit -m "Add the catalog API"
+```
+
+`git add .` stages the changes in the repo. `git commit` saves them with a short message. Write a message that says what you did.
+
+### 4. Push your branch
+
+After you commit, push your branch to GitHub:
 
 ```bash
 git push -u origin jerry
 ```
 
-Replace `jerry` with your branch name. Netlify then deploys your UI to `https://jerry--elevation-software-boot-camp.netlify.app`.
+Replace `jerry` with your branch name. The first push needs `-u`. Later pushes on that branch can be `git push`. Netlify then deploys your UI to `https://jerry--elevation-software-boot-camp.netlify.app`.
+
+Do not push to `master`. Keep your work on your branch.
 
 ## Install IntelliJ IDEA
 
@@ -100,6 +121,8 @@ Install the desktop app for your system. It's free. Bruno is an API client you u
 5. Send the request. The response body should be `hello world`.
 
 Use Bruno the same way when you add product, order, and login endpoints. The stories list the URLs and the status codes to expect.
+
+A `GET` has no body. A `POST` or `PUT` sends JSON. In Bruno, set the body to JSON and send the fields the story lists. Bruno then adds `Content-Type: application/json`. Without that header and body, the API cannot read the product or the order.
 
 ## Install Visual Studio Code
 

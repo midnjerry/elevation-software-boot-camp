@@ -1,5 +1,18 @@
 # Check phone and desktop
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Phone["Phone width"]:::here
+  Desktop["Desktop width"]:::here
+  Page["Store pages"]:::rest
+  Phone --> Page
+  Desktop --> Page
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 Use the browser device toolbar, or a real phone. Check both a narrow width and a desktop width.
 
 ## Tasks

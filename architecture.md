@@ -23,6 +23,9 @@ flowchart LR
   LocalUi -->|http://localhost:8080| Api
   Api --> H2
   Api -.->|later| Postgres
+  Api -.->|maintenance| Metrics["/actuator/prometheus"]
+  Metrics -.-> Prometheus[Prometheus]
+  Prometheus -.-> Grafana[Grafana]
 ```
 
 ## Angular
@@ -44,9 +47,14 @@ flowchart TB
   AdminProducts[admin-products page]
   AdminNew[admin-product-new page]
   AdminEdit[admin-product-edit page]
+  Login[login page]
+  Account[account page]
+  AdminHome[admin panel page]
   CartState[Cart]
   ProductApi[Product API service]
   OrderApi[Order API service]
+  AuthApi[Auth API service]
+  CartApi[Cart API service]
   Api[Spring Boot API]
 
   Router -->|/api-check| ApiCheck
@@ -61,6 +69,9 @@ flowchart TB
   Router -.->|/admin/products| AdminProducts
   Router -.->|/admin/products/new| AdminNew
   Router -.->|/admin/products/:id| AdminEdit
+  Router -.->|/login| Login
+  Router -.->|/account| Account
+  Router -.->|/admin| AdminHome
 
   Products -.-> ProductApi
   ProductDetail -.-> ProductApi
@@ -72,11 +83,18 @@ flowchart TB
   AdminProducts -.-> ProductApi
   AdminNew -.-> ProductApi
   AdminEdit -.-> ProductApi
+  Login -.-> AuthApi
+  Account -.-> AuthApi
+  Cart -.-> CartApi
   ProductApi -.-> Api
   OrderApi -.-> Api
+  AuthApi -.-> Api
+  CartApi -.-> Api
 ```
 
 Solid lines are in place. Dashed lines are the exercise.
+
+The maintenance story is last. Prometheus scrapes `/actuator/prometheus`. Grafana charts uptime, request rate, `5xx` failures, `4xx` counts, p50, p90, and API p95. Notifications follow TEA Attachment K: Severity 1 when the API is down, and Severity 2 when API p95 is 2 seconds or slower. The Angular UI does not call Actuator.
 
 | Route | Page | Job |
 | --- | --- | --- |
@@ -104,8 +122,12 @@ flowchart TB
   Sample[SampleController]
   ProductController[ProductController]
   OrderController[OrderController]
+  AuthController[AuthController]
+  CartController[CartController]
   ProductService[ProductService]
   OrderService[OrderService]
+  AuthService[AuthService]
+  CartService[CartService]
   Jpa[Spring Data JPA]
   H2[(H2 in memory)]
   Postgres[(Postgres)]
@@ -115,27 +137,41 @@ flowchart TB
   Cors --> Sample
   Cors -.-> ProductController
   Cors -.-> OrderController
+  Cors -.-> AuthController
+  Cors -.-> CartController
   ProductController -.-> ProductService
   OrderController -.-> OrderService
+  AuthController -.-> AuthService
+  CartController -.-> CartService
   ProductService -.-> Jpa
   OrderService -.-> Jpa
+  AuthService -.-> Jpa
+  CartService -.-> Jpa
   Jpa --> H2
   Jpa -.->|later| Postgres
 ```
 
-| Action | API |
-| --- | --- |
-| API check | `GET /api/test` |
-| Catalog and product detail | Read products |
-| Admin list, add, edit, delete | Create, update, and delete products |
-| Place order | Create an order from the cart and shipping details |
-| Order confirmation | Read one order |
+| Action | API | Success | Failure |
+| --- | --- | --- | --- |
+| API check | `GET /api/test` | `200` and `hello world` | |
+| Catalog | `GET /api/products` | `200` and a JSON array | |
+| Product detail | `GET /api/products/{id}` | `200` and one product | `404` |
+| Add product | `POST /api/products` | `201` and the saved product | `400` |
+| Edit product | `PUT /api/products/{id}` | `200` and the saved product | `400`, `404` |
+| Delete product | `DELETE /api/products/{id}` | `204`, including a second delete | `400` if an order still uses it |
+| Place order | `POST /api/orders` | `201` and the saved order | `400` |
+| Order confirmation | `GET /api/orders/{id}` | `200` and the order | `404` |
+| Login | `POST /api/login` | `200` and a token | `401` |
+| Current user | `GET /api/me` | `200` and email and role | `401` |
+| Saved cart | `GET /api/cart`, `PUT /api/cart` | `200` and the cart | `401`, `400` |
 
-Seed the catalog from `products.json`. Product images are served from the UI at `products/`.
+Login, current user, and the saved cart are extra credit. CORS starts as `GET` only. Writes need `POST`, `PUT`, `DELETE`, and the `Content-Type` header. Auth also needs the `Authorization` header.
+
+Seed the catalog from `products.json` at the repo root. The seeder saves those rows in the database. Product images are served from the UI at `products/`.
 
 ## Postgres
 
-Postgres is not wired yet. H2 can hold the same tables while the exercise is built.
+Postgres is not wired yet. H2 can hold the same tables while the exercise is built. The Postgres story uses local login `postgres` / `postgres` and database `bootcamp`. pgAdmin is the client for looking at those tables.
 
 ```mermaid
 erDiagram

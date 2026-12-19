@@ -1,8 +1,30 @@
 # Order API service
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Router["Router"]:::rest
+  Page["Checkout and confirmation"]:::rest
+  Shared["Shared component"]:::rest
+  Service["Order API service"]:::here
+  Api["Spring Boot API"]:::rest
+  Router --> Page
+  Page --> Shared
+  Page --> Service --> Api
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 Checkout and confirmation call the API through this service. The page components should not call `HttpClient` themselves.
 
+This service is TypeScript only. It has no HTML and no CSS.
+
 `POST` and `GET` both return Observables. The checkout page subscribes to the place-order call. The confirmation page subscribes to the load-order call.
+
+A successful `POST /api/orders` returns `201` and the saved order, including `id`. A rejected order returns `400`, which arrives as an error on the Observable. A successful `GET /api/orders/{id}` returns `200`. A missing order returns `404`.
+
+The page reads `error.status`. `400` means checkout was rejected. `404` means that order does not exist. `0` means the API could not be reached. Show a different message for each.
 
 ## Tasks
 

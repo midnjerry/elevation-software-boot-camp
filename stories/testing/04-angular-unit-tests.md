@@ -1,8 +1,23 @@
 # Angular unit tests
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Test["Angular unit test"]:::rest
+  Page["Page component"]:::here
+  Service["UI service"]:::here
+  Fake["Fake HttpClient or service"]:::rest
+  Test --> Page --> Service --> Fake
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 UI unit tests are also part of the wide base. Test a page component or a service by itself. Do not start the real backend.
 
 `app.spec.ts` shows the pattern: `TestBed` creates the component, then the test checks what it renders.
+
+A page test can check the TypeScript state and the HTML the template shows. Give the page a fake service. The CSS file does not need its own unit test.
 
 ## Services
 

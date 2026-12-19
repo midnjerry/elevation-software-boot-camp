@@ -1,5 +1,18 @@
 # Run the test suites
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Dev["Developer"]:::rest
+  Boot["Spring Boot tests"]:::here
+  Ui["Angular tests"]:::here
+  Dev --> Boot
+  Dev --> Ui
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 Run tests before you move on from a story, and again before you push. A failing test means the story is not done.
 
 ## Spring Boot

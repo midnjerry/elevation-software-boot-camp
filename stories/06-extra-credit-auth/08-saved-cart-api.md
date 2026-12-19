@@ -1,5 +1,20 @@
 # Saved cart API
 
+You are working on the highlighted piece.
+
+```mermaid
+flowchart LR
+  Ui["Angular UI"]:::rest
+  Controller["CartController"]:::here
+  Service["CartService"]:::here
+  Repo["CartRepository"]:::here
+  Entity["Cart and CartItem"]:::here
+  Db[("Database")]:::rest
+  Ui --> Controller --> Service --> Repo --> Entity --> Db
+  classDef here fill:#f6c445,stroke:#8a5a00,stroke-width:3px,color:#1a1a1a
+  classDef rest fill:#e7eef6,stroke:#64748b,color:#1a1a1a
+```
+
 A guest cart stays in the UI. After login, that user's cart is stored in the database and saved again whenever it changes.
 
 Use the same layers as orders: entity, repository, service, controller.
@@ -17,22 +32,36 @@ Use the same layers as orders: entity, repository, service, controller.
 - [ ] Inject the cart repository, cart item repository if you have one, and `ProductRepository`.
 - [ ] Add a method that returns the signed-in user's cart. Create an empty cart if that user has none.
 - [ ] Add a method that replaces the signed-in user's cart with the items the UI sends.
-- [ ] Reject a quantity below 1 or above current stock.
+- [ ] Create `InvalidCartException`.
+- [ ] Reject a quantity below 1 or above current stock. Throw `InvalidCartException`.
 - [ ] Add a method that clears the signed-in user's cart after a successful order.
 - [ ] On login, merge the guest cart into the saved cart. If both have the same product, add the quantities, then cap at stock.
 
 ## Controller
 
+`GET /api/cart` reads the signed-in user's cart. It is safe and idempotent.
+
+`PUT /api/cart` replaces that user's saved cart with the items in the body. `PUT` is idempotent: sending the same items twice leaves the same cart.
+
+| Request | Success | Failure |
+| --- | --- | --- |
+| `GET /api/cart` | `200` and the cart JSON, including items | `401` when the token is missing or invalid |
+| `PUT /api/cart` | `200` and the saved cart JSON | `401` when the token is missing or invalid. `400` when a quantity is invalid. |
+
 - [ ] Create `CartController`.
 - [ ] Inject `CartService`. Do not inject the repositories.
-- [ ] Add `GET /api/cart` for the signed-in user.
-- [ ] Add `PUT /api/cart` to save the current items.
-- [ ] Return 401 when the token is missing or invalid.
-- [ ] Return 400 when a quantity is invalid.
+- [ ] Add `GET /api/cart` for the signed-in user. Return status `200` and the cart.
+- [ ] Add `PUT /api/cart` to save the current items. Return status `200` and the saved cart.
+- [ ] Return `401` when the token is missing or invalid.
+- [ ] Catch `InvalidCartException` and return `400`.
+
+Catch the cart exception in `CartController`. Do not add a global handler class. An uncaught exception becomes `500`.
 
 ## Check
 
-- [ ] `GET /api/cart` without a token returns 401.
-- [ ] `PUT /api/cart` with a token saves the items.
-- [ ] `GET /api/cart` with the same token returns those items.
+- [ ] `GET /api/cart` without a token returns status `401`.
+- [ ] `PUT /api/cart` with a token returns status `200` and saves the items.
+- [ ] `PUT /api/cart` with a quantity above stock returns status `400`. If you see `500`, the controller did not catch `InvalidCartException`.
+- [ ] Send that same `PUT` body a second time. The cart stays the same, and the status is still `200`.
+- [ ] `GET /api/cart` with the same token returns status `200` and those items.
 - [ ] A second user does not see the first user's cart.
