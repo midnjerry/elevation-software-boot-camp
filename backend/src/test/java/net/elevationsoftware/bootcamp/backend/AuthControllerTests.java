@@ -24,7 +24,7 @@ class AuthControllerTests {
 	void loginReturnsATokenWithTheEmailAndRole() throws Exception {
 		mockMvc.perform(post("/api/login")
 						.contentType(MediaType.APPLICATION_JSON)
-						.content(login(UserSeeder.ADMIN_EMAIL, UserSeeder.ADMIN_PASSWORD)))
+						.content(login(UserSeeder.ADMIN_EMAIL, TestLogins.ADMIN_PASSWORD)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.token").isString())
 				.andExpect(jsonPath("$.email").value(UserSeeder.ADMIN_EMAIL))

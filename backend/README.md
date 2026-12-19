@@ -47,12 +47,24 @@ To go back to H2, swap the datasource lines in `src/main/resources/application.p
 
 ## Logins
 
-The API adds two local users when the user table is empty. They are for this exercise only.
+The API adds two local users when they are missing:
 
-| Email | Password | Role |
+| Email | Role | Password from |
 | --- | --- | --- |
-| `admin@example.com` | `admin123` | Admin |
-| `alex@example.com` | `shopper123` | Shopper |
+| `admin@example.com` | Admin | `ADMIN_PASSWORD` |
+| `alex@example.com` | Shopper | `SHOPPER_PASSWORD` |
+
+Pick your own passwords and set them as environment variables before you start the API. They never go in git.
+
+```bash
+export ADMIN_PASSWORD='your-admin-password'
+export SHOPPER_PASSWORD='your-shopper-password'
+./gradlew bootRun
+```
+
+In PowerShell, use `$env:ADMIN_PASSWORD = '...'` instead. In IntelliJ, add them to the run configuration's environment variables.
+
+If a variable is not set, that user is skipped and the log says so. A user that already exists keeps its password, so changing a variable later does nothing until you remove that user, and its saved cart, from the database.
 
 Sign in with `POST /api/login`, then send the token back as `Authorization: Bearer <token>`. Product writes need the admin token. `/api/me` and `/api/cart` need any token.
 
