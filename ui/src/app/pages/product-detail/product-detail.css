@@ -1,0 +1,37 @@
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail img {
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.info h1 {
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.quantity {
+  max-width: 8rem;
+}
+
+.out-of-stock {
+  color: #9b1c1c;
+  font-weight: 600;
+}
+
+/* Phones: the image sits above the name, price, and Add to cart. */
+@media (max-width: 40rem) {
+  .detail {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,83 @@
+<app-store-header />
+
+<main class="store-page">
+  <h1>Checkout</h1>
+
+  <div class="checkout">
+    <form novalidate (submit)="placeOrder($event)">
+      <label class="field">
+        Name
+        <input
+          #nameInput
+          name="customerName"
+          autocomplete="name"
+          [value]="form().customerName"
+          (input)="update('customerName', nameInput.value)"
+          (blur)="touch('customerName')"
+        />
+        @if (touched().customerName && errors().customerName) {
+          <span class="field-error">{{ errors().customerName }}</span>
+        }
+      </label>
+
+      <label class="field">
+        Email
+        <input
+          #emailInput
+          name="email"
+          type="email"
+          autocomplete="email"
+          [value]="form().email"
+          (input)="update('email', emailInput.value)"
+          (blur)="touch('email')"
+        />
+        @if (touched().email && errors().email) {
+          <span class="field-error">{{ errors().email }}</span>
+        }
+      </label>
+
+      <label class="field">
+        Address
+        <textarea
+          #addressInput
+          name="address"
+          rows="3"
+          autocomplete="street-address"
+          [value]="form().address"
+          (input)="update('address', addressInput.value)"
+          (blur)="touch('address')"
+        ></textarea>
+        @if (touched().address && errors().address) {
+          <span class="field-error">{{ errors().address }}</span>
+        }
+      </label>
+
+      @if (errorMessage()) {
+        <p class="message error">{{ errorMessage() }}</p>
+      }
+
+      <div class="actions">
+        <button type="submit" class="button" [disabled]="!valid() || submitting()">
+          Place order
+        </button>
+        <a class="button secondary" routerLink="/cart">Back to cart</a>
+      </div>
+    </form>
+
+    <aside class="summary">
+      <h2>Order</h2>
+      @for (item of cart.items(); track item.productId) {
+        <p class="summary-line">
+          <span>{{ item.name }}</span>
+          <span>{{ item.quantity }}</span>
+          <span>{{ lineTotal(item) | currency }}</span>
+        </p>
+      }
+      <p class="summary-line total">
+        <span>Total</span>
+        <span></span>
+        <span>{{ cart.total() | currency }}</span>
+      </p>
+    </aside>
+  </div>
+</main>

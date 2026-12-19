@@ -1,0 +1,25 @@
+<app-store-header />
+
+<main class="store-page">
+  <h1>Account</h1>
+
+  @if (errorMessage()) {
+    <p class="message error">{{ errorMessage() }}</p>
+  }
+
+  @if (auth.user(); as user) {
+    <dl>
+      <dt>Email</dt>
+      <dd>{{ user.email }}</dd>
+      <dt>Role</dt>
+      <dd>{{ roleName() }}</dd>
+    </dl>
+
+    <div class="actions">
+      @if (auth.isAdmin()) {
+        <button type="button" class="button" (click)="openAdminPanel()">Admin panel</button>
+      }
+      <button type="button" class="button secondary" (click)="logOut()">Log out</button>
+    </div>
+  }
+</main>

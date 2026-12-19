@@ -1,0 +1,66 @@
+<app-store-header />
+
+<main class="store-page">
+  <h1>Cart</h1>
+
+  @if (cart.items().length === 0) {
+    <p class="message">Your cart is empty.</p>
+    <p><a class="button secondary" routerLink="/products">Browse products</a></p>
+  } @else {
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cart.items(); track item.productId) {
+          <tr class="cart-line">
+            <td class="image">
+              @if (item.imageUrl) {
+                <img [src]="item.imageUrl" [alt]="item.name" />
+              }
+            </td>
+            <td class="name">{{ item.name }}</td>
+            <td class="price">{{ item.price | currency }}</td>
+            <td class="qty">
+              <input
+                #quantityInput
+                type="number"
+                min="1"
+                [max]="item.stock"
+                [value]="item.quantity"
+                [attr.aria-label]="'Quantity of ' + item.name"
+                (change)="onQuantityChange(item, quantityInput)"
+              />
+            </td>
+            <td class="line-total">{{ lineTotal(item) | currency }}</td>
+            <td class="remove">
+              <button type="button" class="button secondary" (click)="cart.remove(item.productId)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <p class="total">Total: {{ cart.total() | currency }}</p>
+  }
+
+  <div class="actions">
+    <button
+      type="button"
+      class="button"
+      [disabled]="cart.items().length === 0"
+      (click)="checkout()"
+    >
+      Checkout
+    </button>
+  </div>
+</main>

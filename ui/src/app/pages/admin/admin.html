@@ -1,0 +1,16 @@
+<app-admin-header />
+
+<main class="store-page">
+  @if (auth.isAdmin()) {
+    <h1>Admin panel</h1>
+
+    <section>
+      <h2>Catalog</h2>
+      <p>Keep product names, prices, stock, and images accurate.</p>
+      <a class="button" routerLink="/admin/products">Manage products</a>
+    </section>
+  } @else {
+    <p class="message">Admin panel is only for admins.</p>
+    <p><a class="button secondary" routerLink="/account">Back to account</a></p>
+  }
+</main>

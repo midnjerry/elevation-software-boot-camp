@@ -1,0 +1,11 @@
+<app-admin-header />
+
+<main class="store-page">
+  <h1>Add product</h1>
+  <app-product-form
+    [saving]="saving()"
+    [errorMessage]="errorMessage()"
+    (save)="create($event)"
+    (cancelled)="backToList()"
+  />
+</main>

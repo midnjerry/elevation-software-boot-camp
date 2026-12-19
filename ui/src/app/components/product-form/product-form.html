@@ -1,0 +1,85 @@
+<form novalidate (submit)="submit($event)">
+  <label class="field">
+    Name
+    <input
+      #nameInput
+      name="name"
+      [value]="form().name"
+      (input)="update('name', nameInput.value)"
+      (blur)="touch('name')"
+    />
+    @if (touched().name && errors().name) {
+      <span class="field-error">{{ errors().name }}</span>
+    }
+  </label>
+
+  <label class="field">
+    Description
+    <textarea
+      #descriptionInput
+      name="description"
+      rows="3"
+      [value]="form().description"
+      (input)="update('description', descriptionInput.value)"
+    ></textarea>
+  </label>
+
+  <div class="field-row">
+    <label class="field">
+      Price
+      <input
+        #priceInput
+        name="price"
+        type="number"
+        min="0"
+        step="0.01"
+        [value]="form().price"
+        (input)="update('price', priceInput.value)"
+        (blur)="touch('price')"
+      />
+      @if (touched().price && errors().price) {
+        <span class="field-error">{{ errors().price }}</span>
+      }
+    </label>
+
+    <label class="field">
+      Stock
+      <input
+        #stockInput
+        name="stock"
+        type="number"
+        min="0"
+        step="1"
+        [value]="form().stock"
+        (input)="update('stock', stockInput.value)"
+        (blur)="touch('stock')"
+      />
+      @if (touched().stock && errors().stock) {
+        <span class="field-error">{{ errors().stock }}</span>
+      }
+    </label>
+  </div>
+
+  <label class="field">
+    Image
+    <input
+      #imageInput
+      name="imageUrl"
+      placeholder="products/canvas-tote.jpg"
+      [value]="form().imageUrl"
+      (input)="update('imageUrl', imageInput.value)"
+    />
+  </label>
+  @if (form().imageUrl.trim()) {
+    <img class="preview" [src]="form().imageUrl.trim()" alt="Image preview" />
+  }
+
+  @if (errorMessage()) {
+    <p class="message error">{{ errorMessage() }}</p>
+  }
+
+  <div class="actions">
+    <button type="submit" class="button" [disabled]="!valid() || saving()">Save</button>
+    <button type="button" class="button secondary" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

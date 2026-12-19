@@ -1,4 +1,4 @@
-package net.elevationsoftware.bootcamp.backend;
+package net.elevationsoftware.bootcamp.backend.controller;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

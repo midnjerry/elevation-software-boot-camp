@@ -1,0 +1,45 @@
+<app-store-header />
+
+<main class="store-page">
+  <h1>Login</h1>
+
+  <form novalidate (submit)="signIn($event)">
+    <label class="field">
+      Email
+      <input
+        #emailInput
+        name="email"
+        type="email"
+        autocomplete="username"
+        [value]="form().email"
+        (input)="update('email', emailInput.value)"
+        (blur)="touch('email')"
+      />
+      @if (touched().email && errors().email) {
+        <span class="field-error">{{ errors().email }}</span>
+      }
+    </label>
+
+    <label class="field">
+      Password
+      <input
+        #passwordInput
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [value]="form().password"
+        (input)="update('password', passwordInput.value)"
+        (blur)="touch('password')"
+      />
+      @if (touched().password && errors().password) {
+        <span class="field-error">{{ errors().password }}</span>
+      }
+    </label>
+
+    @if (errorMessage()) {
+      <p class="message error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" class="button" [disabled]="!valid() || signingIn()">Sign in</button>
+  </form>
+</main>

@@ -1,0 +1,55 @@
+<app-store-header />
+
+<main class="store-page">
+  <p><a class="button secondary" routerLink="/products">Back to products</a></p>
+
+  @switch (state()) {
+    @case ('loading') {
+      <p class="message">Loading product...</p>
+    }
+    @case ('not-found') {
+      <p class="message">Product not found.</p>
+    }
+    @case ('error') {
+      <p class="message error">{{ errorMessage() }}</p>
+    }
+  }
+
+  @if (product(); as product) {
+    <div class="detail">
+      @if (product.imageUrl) {
+        <img [src]="product.imageUrl" [alt]="product.name" />
+      }
+
+      <div class="info">
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ product.price | currency }}</p>
+        <p>{{ product.description }}</p>
+
+        @if (product.stock > 0) {
+          <p>In stock: {{ product.stock }}</p>
+          <label class="field quantity">
+            Quantity
+            <input
+              #quantityInput
+              name="quantity"
+              type="number"
+              min="1"
+              [max]="product.stock"
+              [value]="quantity()"
+              (change)="onQuantityChange(quantityInput)"
+            />
+          </label>
+          <button type="button" class="button add-to-cart" (click)="addToCart(product)">
+            Add to cart
+          </button>
+          @if (added()) {
+            <p class="message">Added to cart.</p>
+          }
+        } @else {
+          <p class="out-of-stock">Out of stock.</p>
+        }
+      </div>
+    </div>
+  }
+</main>

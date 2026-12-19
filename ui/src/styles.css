@@ -1,1 +1,161 @@
-/* You can add global styles to this file, and also import other style files */
+/* Shared look for the store pages. The starter page at / keeps its own styles. */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e4e7eb;
+  background: #f5f7fa;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.site-header .brand {
+  color: #1f2933;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-header nav a {
+  color: #1f4b99;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+.store-page {
+  max-width: 64rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1f2933;
+}
+
+.store-page h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+.store-page img {
+  max-width: 100%;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid #1f4b99;
+  border-radius: 0.4rem;
+  background: #1f4b99;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: white;
+  color: #1f4b99;
+}
+
+.button.danger {
+  border-color: #9b1c1c;
+  background: #9b1c1c;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: normal;
+}
+
+.field-error {
+  color: #9b1c1c;
+  font-weight: normal;
+}
+
+.message {
+  padding: 1rem;
+  border-radius: 0.4rem;
+  background: #f5f7fa;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.save-failed {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fde8e8;
+  color: #9b1c1c;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* Phones: wrap the header, shrink the page margins, and make every control easy to tap. */
+@media (max-width: 40rem) {
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .site-header .brand {
+    flex-basis: 100%;
+  }
+
+  .site-header nav {
+    gap: 1rem;
+  }
+
+  .site-header .brand,
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .store-page {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
+  .button {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+
+  .field input,
+  .field textarea {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+  }
+}

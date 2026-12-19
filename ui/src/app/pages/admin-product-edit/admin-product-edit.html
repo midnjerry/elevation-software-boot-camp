@@ -1,0 +1,27 @@
+<app-admin-header />
+
+<main class="store-page">
+  <h1>Edit product</h1>
+
+  @switch (state()) {
+    @case ('loading') {
+      <p>Loading product...</p>
+    }
+    @case ('not-found') {
+      <p>Product not found.</p>
+      <a class="button" routerLink="/admin/products">Back to products</a>
+    }
+    @case ('error') {
+      <p class="message error">{{ loadError() }}</p>
+    }
+    @case ('loaded') {
+      <app-product-form
+        [product]="product()"
+        [saving]="saving()"
+        [errorMessage]="errorMessage()"
+        (save)="update($event)"
+        (cancelled)="backToList()"
+      />
+    }
+  }
+</main>
