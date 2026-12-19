@@ -86,12 +86,32 @@ cd backend
 
 On Windows, use `gradlew.bat bootRun`.
 
-## Check the backend from the UI
+## Install Visual Studio Code
 
-The Angular starter page stays in place. Use the API check page to confirm the API is running.
+Download Visual Studio Code from [https://code.visualstudio.com/](https://code.visualstudio.com/).
 
-1. Keep the backend running.
-2. In a second terminal, start the UI:
+Install the current release. It's free.
+
+## Install Node.js
+
+The UI needs Node.js 24. Download the Node.js 24 LTS installer from [https://nodejs.org/](https://nodejs.org/).
+
+After it installs, open a new terminal and check:
+
+```bash
+node -v
+npm -v
+```
+
+`node -v` should show `v24` or later.
+
+## Open the UI and run it locally
+
+1. Start Visual Studio Code.
+2. Choose **File**, then **Open Folder**.
+3. Select the `elevation-software-boot-camp` folder.
+4. Choose **Terminal**, then **New Terminal**.
+5. Start the UI:
 
 ```bash
 cd ui
@@ -99,6 +119,16 @@ npm install
 npm start
 ```
 
+6. Open `http://localhost:4200`. You should see the Angular starter page.
+
+Leave that terminal running while you work. Stop the UI with `Ctrl+C`.
+
+## Check the backend from the UI
+
+The Angular starter page stays in place. Use the API check page to confirm the API is running.
+
+1. Keep the backend running.
+2. Keep the UI running.
 3. Open `http://localhost:4200/api-check`. If the page shows **hello world**, the UI reached `http://localhost:8080/api/test`.
 
 ## Check the Netlify site
