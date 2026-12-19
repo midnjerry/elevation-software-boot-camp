@@ -13,7 +13,8 @@ public class WebConfig implements WebMvcConfigurer {
 				.allowedOriginPatterns(
 						"http://localhost:*",
 						"https://*-elevation-software-boot-camp.netlify.app")
-				.allowedMethods("GET");
+				.allowedMethods("GET", "POST", "PUT", "DELETE")
+				.allowedHeaders("Content-Type");
 	}
 
 }

@@ -1,0 +1,46 @@
+<app-store-header />
+
+<main class="store-page">
+  @switch (state()) {
+    @case ('loading') {
+      <p class="message">Loading order...</p>
+    }
+    @case ('not-found') {
+      <p class="message">Order not found.</p>
+      <p><a class="button secondary" routerLink="/products">Back to products</a></p>
+    }
+    @case ('error') {
+      <p class="message error">{{ errorMessage() }}</p>
+      <p><a class="button secondary" routerLink="/products">Back to products</a></p>
+    }
+  }
+
+  @if (order(); as order) {
+    <h1>Thank you.</h1>
+    <p class="lead">Order {{ order.id }} is placed.</p>
+
+    <div class="lines">
+      @for (item of order.items; track item.productId) {
+        <p class="line">
+          <span>{{ item.productName }}</span>
+          <span>{{ item.quantity }}</span>
+          <span>{{ item.lineTotal | currency }}</span>
+        </p>
+      }
+      <p class="line total">
+        <span>Total</span>
+        <span></span>
+        <span>{{ order.total | currency }}</span>
+      </p>
+    </div>
+
+    <h2>Shipping to</h2>
+    <address>
+      {{ order.customerName }}<br />
+      {{ order.email }}<br />
+      <span class="street">{{ order.address }}</span>
+    </address>
+
+    <p><a class="button" routerLink="/products">Continue shopping</a></p>
+  }
+</main>

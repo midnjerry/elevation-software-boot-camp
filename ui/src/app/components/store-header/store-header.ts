@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CartState } from '../../services/cart-state';
 
 @Component({
   selector: 'app-store-header',
@@ -8,5 +9,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './store-header.css',
 })
 export class StoreHeader {
-  protected readonly cartCount = signal(0);
+  protected readonly cart = inject(CartState);
 }

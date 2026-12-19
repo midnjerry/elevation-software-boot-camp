@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, throwError } from 'rxjs';
+import { CartState } from '../../services/cart-state';
 import { Product, ProductApi } from '../../services/product-api';
 import { ProductDetail } from './product-detail';
 
@@ -60,6 +61,19 @@ describe('Product detail page', () => {
     setQuantity(page, '0');
     harness.detectChanges();
     expect(input().value).toBe('1');
+  });
+
+  it('adds the product and quantity to the cart', async () => {
+    const harness = await openPage('/products/1', () => of(tote));
+    const page = harness.routeNativeElement!;
+
+    setQuantity(page, '3');
+    page.querySelector<HTMLButtonElement>('button.add-to-cart')!.click();
+    harness.detectChanges();
+
+    const cart = TestBed.inject(CartState);
+    expect(cart.items().map((item) => [item.productId, item.quantity])).toEqual([[1, 3]]);
+    expect(page.textContent).toContain('Added to cart.');
   });
 
   it('hides Add to cart and says out of stock when stock is 0', async () => {
