@@ -1,0 +1,10 @@
+<main class="page">
+  <app-back-home-link />
+  <app-api-check-view
+    [apiBaseUrl]="apiBaseUrl()"
+    [status]="status()"
+    [message]="message()"
+    (apiBaseUrlChange)="onApiBaseUrlChange($event)"
+    (check)="loadMessage()"
+  />
+</main>

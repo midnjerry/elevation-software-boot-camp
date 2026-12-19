@@ -1,0 +1,17 @@
+<h1>API check</h1>
+<p>This page calls the Spring Boot API to confirm the UI can reach it.</p>
+
+<label>
+  API URL
+  <input
+    type="url"
+    [value]="apiBaseUrl()"
+    (input)="onApiBaseUrlInput($event)"
+  />
+</label>
+
+<button type="button" (click)="check.emit()">Check API</button>
+
+<p class="result" [class.ok]="status() === 'ok'" [class.error]="status() === 'error'">
+  {{ message() }}
+</p>
