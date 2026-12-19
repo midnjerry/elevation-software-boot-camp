@@ -22,8 +22,8 @@ Write these tests as part of this story. See `stories/testing/` for the triangle
 
 ## Tasks
 
-- [ ] Unit test that `ProductService` returns the products from a fake repository.
-- [ ] Unit test that a missing id throws `ProductNotFoundException`.
-- [ ] MockMvc test that `GET /api/products` returns `200` and the seeded products.
-- [ ] MockMvc test that `GET /api/products/{id}` returns `404` for an unknown id.
-- [ ] Run `./gradlew test` and keep `SampleControllerTests` passing.
+- [x] Unit test that `ProductService` returns the products from a fake repository.
+- [x] Unit test that a missing id throws `ProductNotFoundException`.
+- [x] MockMvc test that `GET /api/products` returns `200` and the seeded products.
+- [x] MockMvc test that `GET /api/products/{id}` returns `404` for an unknown id.
+- [x] Run `./gradlew test` and keep `SampleControllerTests` passing.
