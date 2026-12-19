@@ -12,7 +12,7 @@ public class WebConfig implements WebMvcConfigurer {
 		registry.addMapping("/api/**")
 				.allowedOriginPatterns(
 						"http://localhost:*",
-						"https://*.netlify.app")
+						"https://*-elevation-software-boot-camp.netlify.app")
 				.allowedMethods("GET");
 	}
 
