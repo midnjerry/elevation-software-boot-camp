@@ -3,7 +3,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { StoreHeader } from '../../components/store-header/store-header';
-import { API_UNREACHABLE_MESSAGE } from '../../services/api';
+import { apiErrorMessage } from '../../services/api';
 import { CartState, lineTotal } from '../../services/cart-state';
 import { OrderApi } from '../../services/order-api';
 
@@ -19,16 +19,6 @@ function validate(form: CheckoutForm): CheckoutForm {
     email: !email ? 'Email is required.' : EMAIL_PATTERN.test(email) ? '' : 'Enter a valid email.',
     address: form.address.trim() ? '' : 'Address is required.',
   };
-}
-
-function orderErrorMessage(error: HttpErrorResponse): string {
-  if (error.status === 0) {
-    return API_UNREACHABLE_MESSAGE;
-  }
-  if (error.status === 400) {
-    return error.error?.message ?? 'The order was rejected. Check your cart and details.';
-  }
-  return 'The order could not be placed. Try again.';
 }
 
 @Component({
@@ -92,7 +82,7 @@ export class Checkout {
           this.router.navigate(['/orders', order.id]);
         },
         error: (error: HttpErrorResponse) => {
-          this.errorMessage.set(orderErrorMessage(error));
+          this.errorMessage.set(apiErrorMessage(error, 'The order could not be placed. Try again.'));
           this.submitting.set(false);
         },
       });

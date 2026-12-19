@@ -6,7 +6,6 @@ import { CartState } from '../../services/cart-state';
   selector: 'app-store-header',
   imports: [RouterLink],
   templateUrl: './store-header.html',
-  styleUrl: './store-header.css',
 })
 export class StoreHeader {
   protected readonly cart = inject(CartState);

@@ -1,0 +1,88 @@
+<app-admin-header />
+
+<main class="store-page">
+  <div class="title-row">
+    <h1>Products</h1>
+    <a class="button" routerLink="/admin/products/new">Add product</a>
+  </div>
+
+  @if (deleteError()) {
+    <p class="message error">{{ deleteError() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Loading products...</p>
+  } @else if (errorMessage()) {
+    <p class="message error">{{ errorMessage() }}</p>
+  } @else if (products().length === 0) {
+    <p>No products yet.</p>
+    <p>Add the first product to start the catalog.</p>
+  } @else {
+    <label class="search">
+      Search
+      <input
+        #searchInput
+        name="search"
+        type="search"
+        [value]="search()"
+        (input)="search.set(searchInput.value)"
+      />
+    </label>
+
+    @if (filtered().length === 0) {
+      <p>No products match "{{ search() }}".</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of filtered(); track product.id) {
+            <tr class="product-row">
+              <td>
+                @if (product.imageUrl) {
+                  <img [src]="product.imageUrl" [alt]="product.name" />
+                }
+              </td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.price | currency }}</td>
+              <td>{{ product.stock }}</td>
+              <td class="row-actions">
+                <a class="button secondary" [routerLink]="['/admin/products', product.id]">Edit</a>
+                <button type="button" class="button danger" (click)="askToDelete(product)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+  @if (pendingDelete(); as product) {
+    <div class="backdrop">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <h2 id="delete-title">Delete {{ product.name }}?</h2>
+        <p>This removes the product from the catalog.</p>
+        <div class="row-actions">
+          <button
+            type="button"
+            class="button danger"
+            [disabled]="deleting()"
+            (click)="confirmDelete(product)"
+          >
+            Delete
+          </button>
+          <button type="button" class="button secondary" (click)="cancelDelete()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+</main>

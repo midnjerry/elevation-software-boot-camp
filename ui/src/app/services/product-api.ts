@@ -12,6 +12,8 @@ export interface Product {
   imageUrl: string;
 }
 
+export type ProductInput = Omit<Product, 'id'>;
+
 @Injectable({ providedIn: 'root' })
 export class ProductApi {
   private readonly http = inject(HttpClient);
@@ -23,5 +25,17 @@ export class ProductApi {
 
   getProduct(id: number): Observable<Product> {
     return this.http.get<Product>(`${this.productsUrl}/${id}`);
+  }
+
+  createProduct(input: ProductInput): Observable<Product> {
+    return this.http.post<Product>(this.productsUrl, input);
+  }
+
+  updateProduct(id: number, input: ProductInput): Observable<Product> {
+    return this.http.put<Product>(`${this.productsUrl}/${id}`, input);
+  }
+
+  deleteProduct(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.productsUrl}/${id}`);
   }
 }
