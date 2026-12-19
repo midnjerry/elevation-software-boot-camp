@@ -27,7 +27,7 @@ flowchart LR
 
 ## Angular
 
-Pages own routing, HTTP, and page state. Shared pieces live in `components/`. API calls live in services. The cart stays in the UI until checkout places an order.
+Pages own routing, HTTP, and page state. Shared pieces live in `components/`. API calls live in services. A guest cart stays in the UI until checkout places an order. After login, the cart is saved on the API.
 
 ```mermaid
 flowchart TB
@@ -89,6 +89,9 @@ Solid lines are in place. Dashed lines are the exercise.
 | `/admin/products` | admin-products | List, search, and delete products. |
 | `/admin/products/new` | admin-product-new | Add a product. |
 | `/admin/products/:id` | admin-product-edit | Edit a product. |
+| `/login` | login | Sign in. Extra credit. |
+| `/account` | account | Show the signed-in user. Extra credit. |
+| `/admin` | admin | Admin panel. Extra credit. |
 
 ## Backend
 
@@ -161,11 +164,33 @@ erDiagram
     decimal price
   }
 
+  APP_USER {
+    bigint id PK
+    string email
+    string password_hash
+    string role
+  }
+
+  CART {
+    bigint id PK
+    bigint user_id FK
+  }
+
+  CART_ITEM {
+    bigint id PK
+    bigint cart_id FK
+    bigint product_id FK
+    int quantity
+  }
+
   STORE_ORDER ||--|{ ORDER_ITEM : contains
   PRODUCT ||--o{ ORDER_ITEM : ordered
+  APP_USER ||--o| CART : saves
+  CART ||--o{ CART_ITEM : contains
+  PRODUCT ||--o{ CART_ITEM : added
 ```
 
-`PRODUCT` matches `products.json`. An order stores the shopper name, email, address, and total. Each order item stores the product, quantity, and price at checkout. The cart is not a table. It lives in the Angular UI until the order is placed.
+`PRODUCT` matches `products.json`. An order stores the shopper name, email, address, and total. Each order item stores the product, quantity, and price at checkout. A guest cart lives in the Angular UI. After login, `CART` and `CART_ITEM` store that user's cart. `APP_USER`, `CART`, and `CART_ITEM` are extra credit, with authentication.
 
 ## Request path
 
@@ -205,7 +230,7 @@ sequenceDiagram
   Api-->>Ui: Product list
   Ui-->>Browser: Show catalog
   Browser->>Ui: Add to cart
-  Ui->>Ui: Keep cart in the UI
+  Ui->>Ui: Keep guest cart in the UI
   Browser->>Ui: Place order on /checkout
   Ui->>Api: Create order
   Api->>Service: Place order

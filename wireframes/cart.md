@@ -30,6 +30,8 @@ The shopper reviews the cart before checkout.
 - **Remove** takes the item out of the cart.
 - **Checkout** opens `/checkout`.
 - **Products** in the header returns to `/products`.
+- A guest cart stays in the UI.
+- After login, cart changes save automatically. Signing in again restores that user's cart.
 
 ## Empty cart
 

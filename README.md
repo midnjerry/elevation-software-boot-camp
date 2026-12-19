@@ -2,7 +2,7 @@
 
 Sample e-store exercise to train developers in the Angular / Spring Boot / Postgres tech stack.
 
-See [architecture.md](architecture.md) for the Angular, Spring Boot, and database layout.
+See [architecture.md](architecture.md) for the Angular, Spring Boot, and database layout. See [stories/README.md](stories/README.md) for the work to implement the store.
 
 ## Layout
 
@@ -11,6 +11,7 @@ See [architecture.md](architecture.md) for the Angular, Spring Boot, and databas
 | `ui/` | Angular 22 storefront with routing. Netlify builds and publishes this app. |
 | `backend/` | Spring Boot API and Postgres access. Each developer runs this on their own machine. |
 | `architecture.md` | Diagrams for the Angular UI, Spring Boot API, and database. |
+| `stories/` | Stories and tasks for the catalog, shopper pages, admin pages, Postgres, tests, extra-credit authentication, and extra-extra-credit mobile layout. |
 
 ## How to start
 
@@ -86,6 +87,20 @@ cd backend
 
 On Windows, use `gradlew.bat bootRun`.
 
+## Install Bruno
+
+Download Bruno from [https://www.usebruno.com/downloads](https://www.usebruno.com/downloads).
+
+Install the desktop app for your system. It's free. Bruno is an API client you use to call the backend by hand.
+
+1. Keep the backend running.
+2. Start Bruno.
+3. Create a collection, then a new request.
+4. Set the method to **GET** and the URL to `http://localhost:8080/api/test`.
+5. Send the request. The response body should be `hello world`.
+
+Use Bruno the same way when you add product, order, and login endpoints. The stories list the URLs and the status codes to expect.
+
 ## Install Visual Studio Code
 
 Download Visual Studio Code from [https://code.visualstudio.com/](https://code.visualstudio.com/).
@@ -138,3 +153,31 @@ Keep the backend running on your machine. The Netlify UI calls `http://localhost
 1. Open your branch site in Chrome. For example, `https://jerry--elevation-software-boot-camp.netlify.app/api-check`.
 2. Chrome asks whether the site can connect to apps on this computer. Click **Allow**.
 3. If the page shows **hello world**, the Netlify UI reached the backend on your machine.
+
+## Run the tests
+
+Run the tests as you build. A story is not done while either suite is failing. See [stories/testing](stories/testing/README.md) for the test triangle and what to cover.
+
+Most tests are unit tests of one service or one page. A smaller set checks an API route with the database. Use Bruno and the browser only for a few end-to-end checks.
+
+Backend, from the `backend` folder:
+
+```bash
+./gradlew test
+```
+
+On Windows, use `gradlew.bat test`.
+
+UI, from the `ui` folder:
+
+```bash
+npm test
+```
+
+If that stays open, it is watching for changes. Press `q` or `Ctrl+C` after the tests pass. To run once and exit:
+
+```bash
+npx ng test --watch=false
+```
+
+Run both commands again before you push.
