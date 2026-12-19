@@ -1,0 +1,14 @@
+# Angular UI lives in ui/. Netlify builds that folder only.
+[build]
+  base = "ui"
+  command = "npm ci && npm run build"
+  publish = "dist/ui/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Angular client-side routes must resolve to index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
