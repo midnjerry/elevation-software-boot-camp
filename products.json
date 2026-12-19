@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Canvas Tote",
+    "description": "Heavy cotton tote for everyday use.",
+    "price": 24.00,
+    "stock": 18,
+    "imageUrl": "products/canvas-tote.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Desk Lamp",
+    "description": "Adjustable lamp for a desk or reading chair.",
+    "price": 39.00,
+    "stock": 7,
+    "imageUrl": "products/desk-lamp.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Notebook Set",
+    "description": "Three clothbound notebooks for notes and sketches.",
+    "price": 12.00,
+    "stock": 42,
+    "imageUrl": "products/notebook-set.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Ceramic Mug",
+    "description": "Speckled mug for coffee or tea.",
+    "price": 16.00,
+    "stock": 25,
+    "imageUrl": "products/ceramic-mug.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Wool Beanie",
+    "description": "Warm knit beanie for cold mornings.",
+    "price": 22.00,
+    "stock": 14,
+    "imageUrl": "products/wool-beanie.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Water Bottle",
+    "description": "Insulated bottle that keeps drinks cold.",
+    "price": 18.00,
+    "stock": 30,
+    "imageUrl": "products/water-bottle.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Wireless Mouse",
+    "description": "Compact mouse for a laptop or desktop.",
+    "price": 29.00,
+    "stock": 11,
+    "imageUrl": "products/wireless-mouse.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Linen Throw",
+    "description": "Light linen throw for a sofa or bed.",
+    "price": 48.00,
+    "stock": 9,
+    "imageUrl": "products/linen-throw.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Pour-Over Carafe",
+    "description": "Glass carafe for pour-over coffee.",
+    "price": 34.00,
+    "stock": 6,
+    "imageUrl": "products/pour-over-carafe.jpg"
+  },
+  {
+    "id": 10,
+    "name": "Everyday Backpack",
+    "description": "Simple backpack for work or travel.",
+    "price": 64.00,
+    "stock": 8,
+    "imageUrl": "products/everyday-backpack.jpg"
+  }
+]

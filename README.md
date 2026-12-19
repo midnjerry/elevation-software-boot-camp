@@ -2,12 +2,15 @@
 
 Sample e-store exercise to train developers in the Angular / Spring Boot / Postgres tech stack.
 
+See [architecture.md](architecture.md) for the Angular, Spring Boot, and database layout.
+
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `ui/` | Angular 22 storefront with routing. Netlify builds and publishes this app. |
 | `backend/` | Spring Boot API and Postgres access. Each developer runs this on their own machine. |
+| `architecture.md` | Diagrams for the Angular UI, Spring Boot API, and database. |
 
 ## How to start
 
@@ -105,5 +108,3 @@ Keep the backend running on your machine. The Netlify UI calls `http://localhost
 1. Open your branch site in Chrome. For example, `https://jerry--elevation-software-boot-camp.netlify.app/api-check`.
 2. Chrome asks whether the site can connect to apps on this computer. Click **Allow**.
 3. If the page shows **hello world**, the Netlify UI reached the backend on your machine.
-
-`ui/public/config.json` already points at `http://localhost:8080`. Leave that value in place.

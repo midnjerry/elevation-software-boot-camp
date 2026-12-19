@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { ApiConfig } from '../../api-config';
 import { BackHomeLink } from '../../components/back-home-link/back-home-link';
 import { BackendApi } from '../../services/backend-api';
 import { ApiCheckView } from './api-check-view/api-check-view';
@@ -11,10 +10,9 @@ import { ApiCheckView } from './api-check-view/api-check-view';
   styleUrl: './api-check.css',
 })
 export class ApiCheck {
-  private readonly apiConfig = inject(ApiConfig);
   private readonly backendApi = inject(BackendApi);
 
-  protected readonly apiBaseUrl = signal(this.apiConfig.apiBaseUrl());
+  protected readonly apiBaseUrl = signal('http://localhost:8080');
   protected readonly status = signal<'loading' | 'ok' | 'error'>('loading');
   protected readonly message = signal('Checking the API...');
 
