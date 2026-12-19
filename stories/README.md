@@ -42,10 +42,19 @@ Angular UI
 
 `SampleController` is the small example already in the project. It returns `hello world` and does not need a service or repository. Product, order, and user work does.
 
-Put new backend classes in `net.elevationsoftware.bootcamp.backend`, the same package as `SampleController`. Suggested names:
+Backend classes live in one package per layer under `net.elevationsoftware.bootcamp.backend`:
 
-- `Product`, `ProductRepository`, `ProductService`, `ProductController`
-- `StoreOrder`, `OrderItem`, `OrderRepository`, `OrderItemRepository`, `OrderService`, `OrderController`
+| Package | Holds |
+| --- | --- |
+| `controller` | `ProductController`, `OrderController`, `SampleController` |
+| `service` | `ProductService`, `OrderService` |
+| `repository` | `ProductRepository`, `OrderRepository`, `OrderItemRepository` |
+| `entity` | `Product`, `StoreOrder`, `OrderItem` |
+| `dto` | Request and response bodies, such as `ProductRequest` and `OrderResponse` |
+| `exception` | Custom exceptions, such as `ProductNotFoundException` |
+| `security`, `config`, `seed` | Login checks, CORS, and seed data |
+
+`Application` stays in `net.elevationsoftware.bootcamp.backend` itself, so Spring finds every package under it. Tests use the same package as the class they test.
 
 Use `StoreOrder` for the order entity. `Order` is a reserved word in SQL.
 

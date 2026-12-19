@@ -1,9 +1,0 @@
-package net.elevationsoftware.bootcamp.backend;
-
-public class InvalidProductException extends RuntimeException {
-
-	public InvalidProductException(String message) {
-		super(message);
-	}
-
-}
