@@ -14,10 +14,13 @@ public class ProductService {
 
 	private final ProductRepository productRepository;
 	private final OrderItemRepository orderItemRepository;
+	private final CartItemRepository cartItemRepository;
 
-	public ProductService(ProductRepository productRepository, OrderItemRepository orderItemRepository) {
+	public ProductService(ProductRepository productRepository, OrderItemRepository orderItemRepository,
+			CartItemRepository cartItemRepository) {
 		this.productRepository = productRepository;
 		this.orderItemRepository = orderItemRepository;
+		this.cartItemRepository = cartItemRepository;
 	}
 
 	public List<Product> findAll() {
@@ -52,6 +55,8 @@ public class ProductService {
 		if (orderItemRepository.existsByProductId(id)) {
 			throw new InvalidProductException("This product is on an order, so it cannot be deleted.");
 		}
+		// A saved cart is not a record of a sale like an order, so the product just leaves those carts.
+		cartItemRepository.deleteByProductId(id);
 		productRepository.deleteById(id);
 	}
 

@@ -109,3 +109,11 @@
   background: #fde8e8;
   color: #9b1c1c;
 }
+
+.save-failed {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fde8e8;
+  color: #9b1c1c;
+  font-family: Georgia, 'Times New Roman', serif;
+}

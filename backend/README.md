@@ -44,3 +44,16 @@ docker compose exec postgres psql -U postgres -d bootcamp -c '\dt'
 pgAdmin works too. Connect to host `localhost`, port `5432`, with the same login.
 
 To go back to H2, swap the datasource lines in `src/main/resources/application.properties` for the commented H2 ones.
+
+## Logins
+
+The API adds two local users when the user table is empty. They are for this exercise only.
+
+| Email | Password | Role |
+| --- | --- | --- |
+| `admin@example.com` | `admin123` | Admin |
+| `alex@example.com` | `shopper123` | Shopper |
+
+Sign in with `POST /api/login`, then send the token back as `Authorization: Bearer <token>`. Product writes need the admin token. `/api/me` and `/api/cart` need any token.
+
+Tokens live in memory, so restarting the API signs everyone out. Saved carts are in Postgres and come back on the next sign-in.

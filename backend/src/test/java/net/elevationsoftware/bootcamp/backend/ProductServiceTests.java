@@ -24,13 +24,15 @@ class ProductServiceTests {
 
 	private ProductRepository productRepository;
 	private OrderItemRepository orderItemRepository;
+	private CartItemRepository cartItemRepository;
 	private ProductService productService;
 
 	@BeforeEach
 	void setUp() {
 		productRepository = mock(ProductRepository.class);
 		orderItemRepository = mock(OrderItemRepository.class);
-		productService = new ProductService(productRepository, orderItemRepository);
+		cartItemRepository = mock(CartItemRepository.class);
+		productService = new ProductService(productRepository, orderItemRepository, cartItemRepository);
 		when(productRepository.save(any(Product.class))).thenAnswer(call -> call.getArgument(0));
 	}
 
@@ -135,6 +137,15 @@ class ProductServiceTests {
 		productService.delete(1L);
 
 		verify(productRepository).deleteById(1L);
+	}
+
+	@Test
+	void deleteAlsoTakesTheProductOutOfSavedCarts() {
+		when(productRepository.existsById(1L)).thenReturn(true);
+
+		productService.delete(1L);
+
+		verify(cartItemRepository).deleteByProductId(1L);
 	}
 
 	@Test

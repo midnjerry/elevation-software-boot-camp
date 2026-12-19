@@ -1,10 +1,12 @@
 package net.elevationsoftware.bootcamp.backend;
 
 import com.jayway.jsonpath.JsonPath;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +30,13 @@ class ProductControllerTests {
 
 	@Autowired
 	private MockMvc mockMvc;
+
+	private String admin;
+
+	@BeforeEach
+	void signInAsAdmin() throws Exception {
+		admin = TestLogins.admin(mockMvc);
+	}
 
 	@Test
 	void listReturnsTheSeededProducts() throws Exception {
@@ -57,7 +66,10 @@ class ProductControllerTests {
 
 	@Test
 	void createReturns201AndTheNewProduct() throws Exception {
-		mockMvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+		mockMvc.perform(post("/api/products")
+						.header(HttpHeaders.AUTHORIZATION, admin)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.id").isNumber())
 				.andExpect(jsonPath("$.name").value("Rain Jacket"))
@@ -67,6 +79,7 @@ class ProductControllerTests {
 	@Test
 	void createReturns400ForABlankName() throws Exception {
 		mockMvc.perform(post("/api/products")
+						.header(HttpHeaders.AUTHORIZATION, admin)
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{ "name": "", "price": 10, "stock": 1 }
@@ -77,7 +90,10 @@ class ProductControllerTests {
 
 	@Test
 	void updateReturns200AndTheSavedProduct() throws Exception {
-		mockMvc.perform(put("/api/products/1").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+		mockMvc.perform(put("/api/products/1")
+						.header(HttpHeaders.AUTHORIZATION, admin)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.id").value(1))
 				.andExpect(jsonPath("$.name").value("Rain Jacket"));
@@ -85,23 +101,49 @@ class ProductControllerTests {
 
 	@Test
 	void updateReturns404ForAnUnknownId() throws Exception {
-		mockMvc.perform(put("/api/products/999").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+		mockMvc.perform(put("/api/products/999")
+						.header(HttpHeaders.AUTHORIZATION, admin)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
 				.andExpect(status().isNotFound());
 	}
 
 	@Test
 	void deleteReturns204AndASecondDeleteStillReturns204() throws Exception {
-		String body = mockMvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+		String body = mockMvc.perform(post("/api/products")
+						.header(HttpHeaders.AUTHORIZATION, admin)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
 				.andReturn().getResponse().getContentAsString();
 		Integer id = JsonPath.read(body, "$.id");
 
-		mockMvc.perform(delete("/api/products/" + id))
+		mockMvc.perform(delete("/api/products/" + id).header(HttpHeaders.AUTHORIZATION, admin))
 				.andExpect(status().isNoContent())
 				.andExpect(content().string(""));
-		mockMvc.perform(delete("/api/products/" + id))
+		mockMvc.perform(delete("/api/products/" + id).header(HttpHeaders.AUTHORIZATION, admin))
 				.andExpect(status().isNoContent());
 		mockMvc.perform(get("/api/products/" + id))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void deleteTakesTheProductOutOfSavedCarts() throws Exception {
+		String body = mockMvc.perform(post("/api/products")
+						.header(HttpHeaders.AUTHORIZATION, admin)
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
+				.andReturn().getResponse().getContentAsString();
+		Integer id = JsonPath.read(body, "$.id");
+		String shopper = TestLogins.shopper(mockMvc);
+		mockMvc.perform(put("/api/cart")
+				.header(HttpHeaders.AUTHORIZATION, shopper)
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{ \"items\": [{ \"productId\": %d, \"quantity\": 1 }] }".formatted(id)));
+
+		mockMvc.perform(delete("/api/products/" + id).header(HttpHeaders.AUTHORIZATION, admin))
+				.andExpect(status().isNoContent());
+		mockMvc.perform(get("/api/cart").header(HttpHeaders.AUTHORIZATION, shopper))
+				.andExpect(jsonPath("$.items.length()").value(0));
 	}
 
 	@Test
@@ -113,9 +155,28 @@ class ProductControllerTests {
 						  "items": [{ "productId": 2, "quantity": 1 }] }
 						"""));
 
-		mockMvc.perform(delete("/api/products/2"))
+		mockMvc.perform(delete("/api/products/2").header(HttpHeaders.AUTHORIZATION, admin))
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.message").isString());
+	}
+
+	@Test
+	void writesWithoutATokenReturn401() throws Exception {
+		mockMvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+				.andExpect(status().isUnauthorized());
+		mockMvc.perform(put("/api/products/1").contentType(MediaType.APPLICATION_JSON).content(RAIN_JACKET))
+				.andExpect(status().isUnauthorized());
+		mockMvc.perform(delete("/api/products/1"))
+				.andExpect(status().isUnauthorized());
+	}
+
+	@Test
+	void writesWithAShopperTokenReturn403() throws Exception {
+		mockMvc.perform(post("/api/products")
+						.header(HttpHeaders.AUTHORIZATION, TestLogins.shopper(mockMvc))
+						.contentType(MediaType.APPLICATION_JSON)
+						.content(RAIN_JACKET))
+				.andExpect(status().isForbidden());
 	}
 
 }
