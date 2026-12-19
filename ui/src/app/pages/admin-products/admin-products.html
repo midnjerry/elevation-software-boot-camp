@@ -45,14 +45,14 @@
         <tbody>
           @for (product of filtered(); track product.id) {
             <tr class="product-row">
-              <td>
+              <td class="image">
                 @if (product.imageUrl) {
                   <img [src]="product.imageUrl" [alt]="product.name" />
                 }
               </td>
-              <td>{{ product.name }}</td>
-              <td>{{ product.price | currency }}</td>
-              <td>{{ product.stock }}</td>
+              <td class="name">{{ product.name }}</td>
+              <td class="price">{{ product.price | currency }}</td>
+              <td class="stock">{{ product.stock }}</td>
               <td class="row-actions">
                 <a class="button secondary" [routerLink]="['/admin/products', product.id]">Edit</a>
                 <button type="button" class="button danger" (click)="askToDelete(product)">

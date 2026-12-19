@@ -117,3 +117,45 @@
   color: #9b1c1c;
   font-family: Georgia, 'Times New Roman', serif;
 }
+
+/* Phones: wrap the header, shrink the page margins, and make every control easy to tap. */
+@media (max-width: 40rem) {
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .site-header .brand {
+    flex-basis: 100%;
+  }
+
+  .site-header nav {
+    gap: 1rem;
+  }
+
+  .site-header .brand,
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .store-page {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+
+  .button {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+
+  .field input,
+  .field textarea {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+  }
+}

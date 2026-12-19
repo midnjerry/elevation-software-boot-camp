@@ -36,3 +36,72 @@
   display: flex;
   justify-content: flex-end;
 }
+
+/* Phones: each cart line becomes a block of image, name, price, quantity, total, and Remove. */
+@media (max-width: 40rem) {
+  .cart-table,
+  .cart-table tbody {
+    display: block;
+  }
+
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table .cart-line {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    grid-template-areas:
+      'image name name'
+      'image price qty'
+      'image line-total remove';
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e4e7eb;
+  }
+
+  .cart-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .image {
+    grid-area: image;
+    align-self: start;
+  }
+
+  .name {
+    grid-area: name;
+    font-weight: 700;
+  }
+
+  .price {
+    grid-area: price;
+  }
+
+  .qty {
+    grid-area: qty;
+  }
+
+  .qty::before {
+    content: 'Qty ';
+  }
+
+  .cart-table .qty input {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+  }
+
+  .line-total {
+    grid-area: line-total;
+  }
+
+  .remove {
+    grid-area: remove;
+  }
+
+  .actions .button {
+    width: 100%;
+  }
+}
