@@ -74,7 +74,9 @@ export class Checkout {
         customerName: form.customerName.trim(),
         email: form.email.trim(),
         address: form.address.trim(),
-        items: this.cart.items().map((item) => ({ productId: item.productId, quantity: item.quantity })),
+        items: this.cart
+          .items()
+          .map((item) => ({ productId: item.productId, quantity: item.quantity })),
       })
       .subscribe({
         next: (order) => {
@@ -82,7 +84,9 @@ export class Checkout {
           this.router.navigate(['/orders', order.id]);
         },
         error: (error: HttpErrorResponse) => {
-          this.errorMessage.set(apiErrorMessage(error, 'The order could not be placed. Try again.'));
+          this.errorMessage.set(
+            apiErrorMessage(error, 'The order could not be placed. Try again.'),
+          );
           this.submitting.set(false);
         },
       });

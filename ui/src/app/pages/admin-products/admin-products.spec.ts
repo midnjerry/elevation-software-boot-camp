@@ -59,7 +59,9 @@ describe('Admin products page', () => {
     expect(rows[0].querySelector('img')?.getAttribute('src')).toBe('products/canvas-tote.jpg');
     expect(rows[0].querySelector('a')?.getAttribute('href')).toBe('/admin/products/1');
     expect(button(rows[0], 'Delete')).toBeTruthy();
-    expect(page.querySelector('a[href="/admin/products/new"]')?.textContent).toContain('Add product');
+    expect(page.querySelector('a[href="/admin/products/new"]')?.textContent).toContain(
+      'Add product',
+    );
   });
 
   it('filters the list by name as the admin types', async () => {
@@ -119,7 +121,10 @@ describe('Admin products page', () => {
   });
 
   it('deletes on confirm, then reloads the list', async () => {
-    const getProducts = vi.fn().mockReturnValueOnce(of([tote, mug])).mockReturnValueOnce(of([mug]));
+    const getProducts = vi
+      .fn()
+      .mockReturnValueOnce(of([tote, mug]))
+      .mockReturnValueOnce(of([mug]));
     const deleteProduct = vi.fn(() => of(undefined));
     const fixture = await renderList({ getProducts, deleteProduct });
     const page = fixture.nativeElement as HTMLElement;

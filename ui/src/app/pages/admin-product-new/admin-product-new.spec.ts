@@ -119,7 +119,10 @@ describe('Add product page', () => {
   });
 
   it('stays on the page and shows the reason when the API rejects the product', async () => {
-    const rejected = new HttpErrorResponse({ status: 400, error: { message: 'Name is required.' } });
+    const rejected = new HttpErrorResponse({
+      status: 400,
+      error: { message: 'Name is required.' },
+    });
     const harness = await openNewProduct(() => throwError(() => rejected));
     const page = harness.routeNativeElement!;
 

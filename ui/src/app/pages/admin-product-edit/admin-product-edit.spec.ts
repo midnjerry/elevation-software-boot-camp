@@ -81,7 +81,10 @@ describe('Edit product page', () => {
 
   it('saves the changes, then returns to the list', async () => {
     const updateProduct = vi.fn(() => of({ ...tote, name: 'Canvas Tote XL' }));
-    const harness = await openEdit('/admin/products/1', { getProduct: () => of(tote), updateProduct });
+    const harness = await openEdit('/admin/products/1', {
+      getProduct: () => of(tote),
+      updateProduct,
+    });
     const page = harness.routeNativeElement!;
 
     type(page, 'name', 'Canvas Tote XL');
@@ -101,7 +104,10 @@ describe('Edit product page', () => {
 
   it('returns to the list on Cancel and changes nothing', async () => {
     const updateProduct = vi.fn();
-    const harness = await openEdit('/admin/products/1', { getProduct: () => of(tote), updateProduct });
+    const harness = await openEdit('/admin/products/1', {
+      getProduct: () => of(tote),
+      updateProduct,
+    });
 
     button(harness.routeNativeElement!, 'Cancel').click();
     await harness.fixture.whenStable();

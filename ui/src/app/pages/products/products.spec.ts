@@ -26,7 +26,10 @@ const lamp: Product = {
 async function renderPage(products: Observable<Product[]>): Promise<HTMLElement> {
   TestBed.configureTestingModule({
     imports: [Products],
-    providers: [provideRouter([]), { provide: ProductApi, useValue: { getProducts: () => products } }],
+    providers: [
+      provideRouter([]),
+      { provide: ProductApi, useValue: { getProducts: () => products } },
+    ],
   });
   const fixture = TestBed.createComponent(Products);
   fixture.detectChanges();

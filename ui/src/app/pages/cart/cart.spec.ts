@@ -86,7 +86,9 @@ describe('Cart page', () => {
     );
 
     expect(page.textContent).toContain('Your cart is empty.');
-    expect(page.querySelector('a.button[href="/products"]')?.textContent).toContain('Browse products');
+    expect(page.querySelector('a.button[href="/products"]')?.textContent).toContain(
+      'Browse products',
+    );
     expect(checkout?.disabled).toBe(true);
   });
 });

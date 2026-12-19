@@ -49,7 +49,9 @@ export class AdminProducts {
         this.load();
       },
       error: (error: HttpErrorResponse) => {
-        this.deleteError.set(apiErrorMessage(error, 'The product could not be deleted. Try again.'));
+        this.deleteError.set(
+          apiErrorMessage(error, 'The product could not be deleted. Try again.'),
+        );
         this.closeDialog();
       },
     });

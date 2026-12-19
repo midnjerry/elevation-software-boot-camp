@@ -32,7 +32,10 @@ const order: Order = {
 
 type PlaceOrder = (checkout: CheckoutBody) => Observable<Order>;
 
-async function openCheckout(placeOrder: PlaceOrder, fillCart = (cart: CartState) => cart.add(tote, 2)) {
+async function openCheckout(
+  placeOrder: PlaceOrder,
+  fillCart = (cart: CartState) => cart.add(tote, 2),
+) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([
