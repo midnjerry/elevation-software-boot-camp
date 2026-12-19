@@ -6,6 +6,7 @@ import net.elevationsoftware.bootcamp.backend.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,7 +26,7 @@ public class ProductController {
 
 
     @GetMapping("/api/products/{id}")
-    public ResponseEntity<Product> getProduct(@RequestParam Long id){
+    public ResponseEntity<Product> getProduct(@PathVariable Long id){
         try{
             return ResponseEntity.ok(productService.getProduct(id));
         } catch (ProductNotFoundException ex){
