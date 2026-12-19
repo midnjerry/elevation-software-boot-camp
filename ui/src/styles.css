@@ -1,1 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
+/* Shared look for the store pages. The starter page at / keeps its own styles. */
+
+.store-page {
+  max-width: 64rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1f2933;
+}
+
+.store-page h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+}
+
+.store-page img {
+  max-width: 100%;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid #1f4b99;
+  border-radius: 0.4rem;
+  background: #1f4b99;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: white;
+  color: #1f4b99;
+}
+
+.button.danger {
+  border-color: #9b1c1c;
+  background: #9b1c1c;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: normal;
+}
+
+.field-error {
+  color: #9b1c1c;
+  font-weight: normal;
+}
+
+.message {
+  padding: 1rem;
+  border-radius: 0.4rem;
+  background: #f5f7fa;
+}
+
+.message.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}

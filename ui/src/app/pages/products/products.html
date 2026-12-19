@@ -1,0 +1,28 @@
+<app-store-header />
+
+<main class="store-page">
+  <h1>Products</h1>
+
+  @if (loading()) {
+    <p class="message">Loading products...</p>
+  } @else if (errorMessage()) {
+    <p class="message error">{{ errorMessage() }}</p>
+  } @else if (products().length === 0) {
+    <p class="message">No products are available yet.</p>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <a class="product-card" [routerLink]="['/products', product.id]">
+          @if (product.imageUrl) {
+            <img [src]="product.imageUrl" [alt]="product.name" />
+          }
+          <span class="name">{{ product.name }}</span>
+          <span>{{ product.price | currency }}</span>
+          @if (product.stock === 0) {
+            <span class="out-of-stock">Out of stock</span>
+          }
+        </a>
+      }
+    </div>
+  }
+</main>
