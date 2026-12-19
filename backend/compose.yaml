@@ -1,0 +1,18 @@
+# Local Postgres for the store. Start: docker compose up -d   Stop: docker compose down
+# Data lives in the bootcamp-pgdata volume, so it survives restarts.
+name: bootcamp
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: bootcamp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5432:5432'
+    volumes:
+      - bootcamp-pgdata:/var/lib/postgresql
+
+volumes:
+  bootcamp-pgdata:

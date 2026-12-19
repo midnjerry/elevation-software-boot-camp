@@ -3,6 +3,7 @@ package net.elevationsoftware.bootcamp.backend;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,7 +21,7 @@ public class ProductService {
 	}
 
 	public List<Product> findAll() {
-		return productRepository.findAll();
+		return productRepository.findAll(Sort.by("id"));
 	}
 
 	public Product findById(Long id) {

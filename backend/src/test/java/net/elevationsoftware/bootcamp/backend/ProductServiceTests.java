@@ -9,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.springframework.data.domain.Sort;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -34,9 +35,10 @@ class ProductServiceTests {
 	}
 
 	@Test
-	void returnsEveryProductFromTheRepository() {
+	void returnsEveryProductInIdOrder() {
+		// Postgres returns rows in no fixed order, so the list must ask for one.
 		List<Product> products = List.of(product(1L, "Canvas Tote"), product(2L, "Desk Lamp"));
-		when(productRepository.findAll()).thenReturn(products);
+		when(productRepository.findAll(Sort.by("id"))).thenReturn(products);
 
 		assertThat(productService.findAll()).isEqualTo(products);
 	}
