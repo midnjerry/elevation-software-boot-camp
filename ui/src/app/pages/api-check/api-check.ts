@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { BackHomeLink } from '../../components/back-home-link/back-home-link';
 import { BackendApi } from '../../services/backend-api';
-import { ApiCheckView } from './api-check-view/api-check-view';
+import { ApiCheckView } from '../../components/api-check-view/api-check-view';
 
 @Component({
   selector: 'app-api-check',

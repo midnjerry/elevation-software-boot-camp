@@ -1,5 +1,8 @@
 <main class="page">
   <app-back-home-link />
+  <app-back-home-link />
+  <app-back-home-link />
+  
   <app-api-check-view
     [apiBaseUrl]="apiBaseUrl()"
     [status]="status()"
@@ -7,4 +10,6 @@
     (apiBaseUrlChange)="onApiBaseUrlChange($event)"
     (check)="loadMessage()"
   />
+  <img src="favicon.ico" alt="API Check" />
+  <p>I'm displaying the favicon.ico file.</p>
 </main>

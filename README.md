@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/elevation-software-logo.png" alt="Elevation Software" width="40" height="48" align="middle">&nbsp;<strong>Elevation Software</strong></p>
+
 # elevation-software-boot-camp
 
 Sample e-store exercise to train developers in the Angular / Spring Boot / Postgres tech stack.
