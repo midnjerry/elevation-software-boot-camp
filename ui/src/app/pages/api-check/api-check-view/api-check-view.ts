@@ -1,9 +1,11 @@
 import { Component, input, output } from '@angular/core';
+import { StoreHeader } from '../../../components/store-header/store-header';
 
 @Component({
   selector: 'app-api-check-view',
   templateUrl: './api-check-view.html',
   styleUrl: './api-check-view.css',
+  imports: [StoreHeader],
 })
 export class ApiCheckView {
   readonly apiBaseUrl = input.required<string>();
